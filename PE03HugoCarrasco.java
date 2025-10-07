@@ -5,45 +5,86 @@ import java.util.Scanner;
 
 public class PE03HugoCarrasco {
     public static void main(String[] args) {
-        // First we will be declaring our variables
         boolean bucle = true;
         int option;
         int yearsOld = 0;
-
-        //After declaring the first variables we will start showing the menu to the user
+        String name;
+        float weight = 0;
+        float height = 0;
         System.out.println("1) Write data.");
         System.out.println("2) Modify data.");
         System.out.println("3) View data.");
         System.out.println("Choose an option:");
-        //We may scan the next int for knowing where the user wants to go
         Scanner scanner = new Scanner(System.in);
         option = scanner.nextInt();
-        // Once we have it scanned we will do a "bucle" just to ensure 100% that the user is gonna introduce exactly what we want to.
         while (bucle) {
             if (option == 1) {
-                boolean wrong = true;
-                while (wrong) {
+                boolean wrongName = true;
+                    //-----------------------------Name--------------------------------
+                while (wrongName) {
+                    try {
+                        System.out.println("Whats your name? ");
+                        name = scanner.next();
+                        if (name.isEmpty()){
+                            System.out.println("You have to write a name!");
+                        }
+                        else {
+                            wrongName = false;
+                        }
+                    } catch (InputMismatchException e) {
+                        System.out.println("You have to write a valid name!");
+                        scanner.nextLine();
+                    }
+                }
+                    
+                    //-----------------------------YO----------------------------------
+                boolean wrongYear = true;
+                while (wrongYear) {
                     try {
                         System.out.println("Write how old are you: ");
                         yearsOld = scanner.nextInt();
                         if (yearsOld > 0 && yearsOld <= 120) {
-                            wrong = false;
+                            wrongYear = false;
                         } else {
-                            System.out.println("You have to introduce a positive number smaller tan 120!");
-                            }
+                            System.out.println("You have to introduce a positive number smaller than 120!");
+                        }
                     } catch (InputMismatchException e) {
-                        scanner.nextInt();
-                        while (wrong){
-                        if (yearsOld > 0 && yearsOld <= 120) {
-                            System.out.println("You have to introduce a positive number smaller tan 120!");
-                            yearsOld= scanner.nextInt();
-                            }
-                        else {
-                            wrong = true;
-                        }
-                        }
-                            }
+                        System.out.println("You have to write a valid number!");
+                        scanner.nextLine();
+                    }
                 }
+                //-----------------------------Weight--------------------------------
+                boolean wrongWeight = true;
+                while (wrongWeight) {
+                    try {
+                        System.out.println("Write how much do you weight (in kg): ");
+                        weight = scanner.nextFloat();
+                        if (weight > 0 && weight < 400) {
+                            wrongWeight = false;
+                        } else {
+                            System.out.println("You have to introduce a positive number smaller than 400!");
+                        }
+                    } catch (InputMismatchException ex) {
+                        System.out.println("You have to introduce a positive number smaller than 400!");
+                        scanner.nextLine();
+                    }
+                }
+                boolean wrongHeight = true;
+                while (wrongHeight) {
+                    try {
+                        System.out.println("Write how tall are you (in meters): ");
+                        height = scanner.nextFloat();
+                        if (height > 0.5 && height < 2.5) {
+                            wrongHeight = false;
+                        } else {
+                            System.out.println("You have to introduce a positive number bigger than 0.5 and smaller than 2.5!");
+                        }
+                    } catch (InputMismatchException ex) {
+                        System.out.println("You have to introduce a positive number bigger than 0.5 and smaller than 2.5!");
+                        scanner.nextLine();
+                    }
+                }
+                bucle = false;
             } else if (option == 2) {
                 System.out.println("You have chosen option 2");
                 bucle = false;
@@ -55,6 +96,7 @@ public class PE03HugoCarrasco {
                 option = scanner.nextInt();
             }
         }
+
         scanner.close();
     }
 }
