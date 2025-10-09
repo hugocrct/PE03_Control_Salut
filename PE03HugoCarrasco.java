@@ -34,8 +34,8 @@ public class PE03HugoCarrasco {
                 case 1:
                     System.out.println("-----------------------------------------------------------");
                     System.out.println("You have chosen option 1");
-                    //-----------------------------Name--------------------------------
                     System.out.println("-----------------------------------------------------------");
+                    //-----------------------------Name--------------------------------
                     while (wrongName) {
                         try {
                             System.out.println("What's your name? ");
@@ -46,8 +46,10 @@ public class PE03HugoCarrasco {
                                 wrongName = false;
                             }
                         } catch (InputMismatchException e) {
+                            System.out.println("-----------------------------------------------------------");
                             System.out.println("You have to write a valid name!");
                             scanner.nextLine();
+                            System.out.println("-----------------------------------------------------------");
                         }
                     }
 
@@ -63,8 +65,10 @@ public class PE03HugoCarrasco {
                                 System.out.println("You have to introduce a positive number smaller than 120!");
                             }
                         } catch (InputMismatchException e) {
+                            System.out.println("-----------------------------------------------------------");
                             System.out.println("You have to write a valid number!");
                             scanner.nextLine();
+                            System.out.println("-----------------------------------------------------------");
                         }
                     }
 
@@ -81,8 +85,10 @@ public class PE03HugoCarrasco {
                                 System.out.println("You have to introduce a positive number smaller than 400!");
                             }
                         } catch (InputMismatchException ex) {
+                            System.out.println("-----------------------------------------------------------");
                             System.out.println("You have to introduce a positive number smaller than 400!");
                             scanner.nextLine();
+                            System.out.println("-----------------------------------------------------------");
                         }
                     }
                     //-----------------------------Height--------------------------------
@@ -100,7 +106,9 @@ public class PE03HugoCarrasco {
                                 System.out.println("You have to introduce a positive number bigger than 0.5 and smaller than 2.5!");
                             }
                         } catch (NumberFormatException ex) {
+                            System.out.println("-----------------------------------------------------------");
                             System.out.println("Invalid input! Please try again with a number between '0.5' and '2.5'.");
+                            System.out.println("-----------------------------------------------------------");
                         }
                     System.out.println("-----------------------------------------------------------");
                     yesNo=true;
@@ -139,14 +147,15 @@ public class PE03HugoCarrasco {
                                         wrongName = false;
                                     }
                                 } catch (InputMismatchException e) {
+                                    System.out.println("-----------------------------------------------------------");
                                     System.out.println("You have to write a valid name!");
                                     scanner.nextLine();
+                                    System.out.println("-----------------------------------------------------------");
                                 }
                             }
                             System.out.println("-----------------------------------------------------------");
                             System.out.println("Your name has changed succesfully, now you are: " + name);
                             System.out.println("-----------------------------------------------------------");
-
                             break;
                         case 2:
                             System.out.println("-----------------------------------------------------------");
@@ -161,8 +170,10 @@ public class PE03HugoCarrasco {
                                         System.out.println("You have to introduce a positive number smaller than 120!");
                                     }
                                 } catch (InputMismatchException e) {
+                                    System.out.println("-----------------------------------------------------------");
                                     System.out.println("You have to write a valid number!");
                                     scanner.nextLine();
+                                    System.out.println("-----------------------------------------------------------");
                                 }
                             System.out.println("-----------------------------------------------------------");
                             System.out.println("Your age has changed succesfully, now you are: " + yearsOld + " years old");
@@ -182,8 +193,10 @@ public class PE03HugoCarrasco {
                                         System.out.println("You have to introduce a positive number smaller than 400!");
                                     }
                                 } catch (InputMismatchException ex) {
+                                    System.out.println("-----------------------------------------------------------");
                                     System.out.println("You have to introduce a positive number smaller than 400!");
                                     scanner.nextLine();
+                                    System.out.println("-----------------------------------------------------------");
                                 }
                             System.out.println("-----------------------------------------------------------");
                             System.out.println("Your weight has changed succesfully, now you are: " + weight + " kg");
@@ -228,7 +241,9 @@ public class PE03HugoCarrasco {
                     break;
                 }
                 case 3:
+                    System.out.println("-----------------------------------------------------------");
                     System.out.println("You have chosen option 3");
+                    System.out.println("-----------------------------------------------------------");
                     bucle = false;
                     break;
 
