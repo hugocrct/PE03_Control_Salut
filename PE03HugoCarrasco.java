@@ -5,6 +5,7 @@ import java.util.Scanner;
 
 public class PE03HugoCarrasco {
     public static void main(String[] args) {
+        // Declaration of all the variables that will be used throughout the program
         boolean bucle = true;
         int option = -1;
         int yearsOld = 1001;
@@ -19,10 +20,12 @@ public class PE03HugoCarrasco {
         boolean yesNo = true;
         boolean wrongWeight = true;
         boolean validAnwser = false;
-        float imc = 0;
-        float fcme=220;
-        float water=0;
-        int yearBirth= 2025;
+        float bmi = 0;
+        float fcme = 220;
+        float water = 0;
+        int yearBirth = 2025;
+
+        // Main loop to repeatedly display the menu until the user decides to exit
         while (bucle) {
             try {
                 System.out.println("1) Write data.");
@@ -32,40 +35,39 @@ public class PE03HugoCarrasco {
                 System.out.println("Choose an option:");
                 option = scanner.nextInt();
             } catch (InputMismatchException e) {
+                // Handle invalid input when selecting a menu option
                 System.out.println("-----------------------------------------------------------");
                 System.out.println("Invalid option! Please write a number (0 or 3).");
                 System.out.println("-----------------------------------------------------------");
                 scanner.nextLine();
             }
 
+            // Switch statement to handle the selected menu option
             switch (option) {
                 case 0:
+                    // Exit the program by stopping the main loop
                     bucle = false;
                     break;
+
                 case 1:
-                    System.out.println("-----------------------------------------------------------");
-                    System.out.println("You have chosen option 1");
-                    System.out.println("-----------------------------------------------------------");
-                    //-----------------------------Name--------------------------------
+                    // Option 1: Collect user data for the first time
+                    // Input and validation of user's name
                     while (wrongName) {
                         try {
                             System.out.println("What's your name? ");
                             name = scanner.next();
                             if (name.isEmpty()) {
-                                System.out.println("You can't let this camp empty!!");
+                                System.out.println("You can't leave this field empty!");
                             } else {
                                 wrongName = false;
                             }
                         } catch (InputMismatchException e) {
-                            System.out.println("-----------------------------------------------------------");
                             System.out.println("You have to write a valid name!");
                             scanner.nextLine();
-                            System.out.println("-----------------------------------------------------------");
                         }
                     }
 
-                    //-----------------------------YO----------------------------------
-                    System.out.println("-----------------------------------------------------------");
+                    // Input and validation of user's age
                     while (wrongYear) {
                         try {
                             System.out.println("Write how old are you: ");
@@ -73,56 +75,49 @@ public class PE03HugoCarrasco {
                             if (yearsOld > 0 && yearsOld <= 120) {
                                 wrongYear = false;
                             } else {
-                                System.out.println("You have to introduce a positive number smaller than 120!");
+                                System.out.println("You must enter a positive number smaller than 120!");
                             }
                         } catch (InputMismatchException e) {
-                            System.out.println("-----------------------------------------------------------");
                             System.out.println("You have to write a valid number!");
                             scanner.nextLine();
-                            System.out.println("-----------------------------------------------------------");
                         }
                     }
 
-                    //-----------------------------Weight--------------------------------
-                    System.out.println("-----------------------------------------------------------");
+                    // Input and validation of user's weight
                     wrongWeight = true;
                     while (wrongWeight) {
                         try {
-                            System.out.println("Write how much do you weight (in kg): ");
+                            System.out.println("Write your weight in kg: ");
                             weight = scanner.nextFloat();
                             if (weight > 0 && weight < 400) {
                                 wrongWeight = false;
                             } else {
-                                System.out.println("You have to introduce a positive number smaller than 400!");
+                                System.out.println("You must enter a positive number smaller than 400!");
                             }
                         } catch (InputMismatchException ex) {
-                            System.out.println("-----------------------------------------------------------");
-                            System.out.println("You have to introduce a positive number smaller than 400!");
+                            System.out.println("Invalid input! Please enter a number smaller than 400.");
                             scanner.nextLine();
-                            System.out.println("-----------------------------------------------------------");
                         }
                     }
-                    //-----------------------------Height--------------------------------
-                    System.out.println("-----------------------------------------------------------");
+
+                    // Input and validation of user's height
                     scanner.nextLine();
                     while (wrongHeight) {
-                        System.out.println("Write how tall are you (in meters): ");
-                        strHeight = scanner.nextLine();
-                        strHeight = strHeight.replace(',', '.');
+                        System.out.println("Write your height in meters: ");
+                        strHeight = scanner.nextLine().replace(',', '.');
                         try {
                             height = Float.parseFloat(strHeight);
                             if (height >= 0.5f && height <= 2.5f) {
                                 wrongHeight = false;
                             } else {
-                                System.out.println("You have to introduce a positive number bigger than 0.5 and smaller than 2.5!");
+                                System.out.println("You must enter a number between 0.5 and 2.5 meters!");
                             }
                         } catch (NumberFormatException ex) {
-                            System.out.println("-----------------------------------------------------------");
-                            System.out.println("Invalid input! Please try again with a number between '0.5' and '2.5'.");
-                            System.out.println("-----------------------------------------------------------");
+                            System.out.println("Invalid input! Please enter a valid number.");
                         }
                     }
-                    System.out.println("-----------------------------------------------------------");
+
+                    // Ask the user if they want to go back to the main menu
                     yesNo = true;
                     try {
                         System.out.println("Do you want to go back to the main menu? (true/false)");
@@ -131,18 +126,18 @@ public class PE03HugoCarrasco {
                             bucle = false;
                         }
                     } catch (InputMismatchException e) {
-                        System.out.println("Invalid anwser, going back onto the menu!");
+                        System.out.println("Invalid answer, returning to the menu.");
                         scanner.nextLine();
                     }
                     break;
-                    case 2:
-                    System.out.println("-----------------------------------------------------------");
-                    System.out.println("You have chosen option 2");
+
+                case 2:
+                    // Option 2: Modify previously entered user data
                     if (name.isEmpty() || yearsOld == 1001 || weight == 1001 || height == 1001) {
                         System.out.println("You have to write your data first!");
                         break;
                     } else {
-                        System.out.println("Now you will have to choose what data do you want to modify:");
+                        System.out.println("Select the data you want to modify:");
                         System.out.println("1) Name");
                         System.out.println("2) Age");
                         System.out.println("3) Weight");
@@ -155,150 +150,157 @@ public class PE03HugoCarrasco {
                             scanner.nextLine();
                             break;
                         }
+
                         switch (option) {
                             case 1:
+                                // Modify user's name
                                 wrongName = true;
                                 while (wrongName) {
                                     try {
                                         System.out.println("What's your name? ");
                                         name = scanner.next();
                                         if (name.isEmpty()) {
-                                            System.out.println("You can't let this camp empty!!");
+                                            System.out.println("You can't leave this field empty!");
                                         } else {
                                             wrongName = false;
                                         }
                                     } catch (InputMismatchException e) {
-                                        System.out.println("-----------------------------------------------------------");
                                         System.out.println("You have to write a valid name!");
                                         scanner.nextLine();
-                                        System.out.println("-----------------------------------------------------------");
                                     }
                                 }
-                                System.out.println("-----------------------------------------------------------");
-                                System.out.println("Your name has changed succesfully, now you are: " + name);
-                                System.out.println("-----------------------------------------------------------");
+                                System.out.println("Your name has been updated to: " + name);
                                 break;
+
                             case 2:
-                                System.out.println("-----------------------------------------------------------");
+                                // Modify user's age
                                 wrongYear = true;
                                 while (wrongYear) {
                                     try {
-                                        System.out.println("Write how old are you now? ");
+                                        System.out.println("Write your new age: ");
                                         yearsOld = scanner.nextInt();
                                         if (yearsOld > 0 && yearsOld <= 120) {
                                             wrongYear = false;
                                         } else {
-                                            System.out.println("You have to introduce a positive number smaller than 120!");
+                                            System.out.println("You must enter a positive number smaller than 120!");
                                         }
                                     } catch (InputMismatchException e) {
-                                        System.out.println("-----------------------------------------------------------");
                                         System.out.println("You have to write a valid number!");
                                         scanner.nextLine();
-                                        System.out.println("-----------------------------------------------------------");
                                     }
-                                    System.out.println("-----------------------------------------------------------");
-                                    System.out.println("Your age has changed succesfully, now you are: " + yearsOld + " years old");
-                                    System.out.println("-----------------------------------------------------------");
+                                    System.out.println("Your age has been updated to: " + yearsOld);
                                 }
                                 break;
+
                             case 3:
-                                System.out.println("-----------------------------------------------------------");
+                                // Modify user's weight
                                 wrongWeight = true;
                                 while (wrongWeight) {
                                     try {
-                                        System.out.println("Write how much do you weight (in kg): ");
+                                        System.out.println("Write your new weight in kg: ");
                                         weight = scanner.nextFloat();
                                         if (weight > 0 && weight < 400) {
                                             wrongWeight = false;
                                         } else {
-                                            System.out.println("You have to introduce a positive number smaller than 400!");
+                                            System.out.println("You must enter a positive number smaller than 400!");
                                         }
                                     } catch (InputMismatchException ex) {
-                                        System.out.println("-----------------------------------------------------------");
-                                        System.out.println("You have to introduce a positive number smaller than 400!");
+                                        System.out.println("Invalid input! Please enter a number smaller than 400.");
                                         scanner.nextLine();
-                                        System.out.println("-----------------------------------------------------------");
                                     }
-                                    System.out.println("-----------------------------------------------------------");
-                                    System.out.println("Your weight has changed succesfully, now you are: " + weight + " kg");
-                                    System.out.println("-----------------------------------------------------------");
+                                    System.out.println("Your weight has been updated to: " + weight + " kg");
                                 }
                                 break;
+
                             case 4:
+                                // Modify user's height
                                 wrongHeight = true;
                                 scanner.nextLine();
                                 while (wrongHeight) {
-                                    System.out.println("Write how tall are you (in meters): ");
-                                    strHeight = scanner.nextLine();
-                                    strHeight = strHeight.replace(',', '.');
+                                    System.out.println("Write your new height in meters: ");
+                                    strHeight = scanner.nextLine().replace(',', '.');
                                     try {
                                         height = Float.parseFloat(strHeight);
                                         if (height >= 0.5f && height <= 2.5f) {
                                             wrongHeight = false;
                                             validAnwser = true;
                                         } else {
-                                            System.out.println("You have to introduce a positive number bigger than 0.5 and smaller than 2.5!");
+                                            System.out.println("You must enter a number between 0.5 and 2.5 meters!");
                                         }
                                     } catch (NumberFormatException ex) {
-                                        System.out.println("Invalid input! Please try again with");
+                                        System.out.println("Invalid input! Please enter a valid number.");
                                     }
                                     if (validAnwser) {
-                                        System.out.println("-----------------------------------------------------------");
-                                        System.out.println("Your height has changed succesfully, now you are: " + name + " metres");
-                                        System.out.println("-----------------------------------------------------------");
+                                        System.out.println("Your height has been updated to: " + height + " meters");
                                     }
-                                }
-                                yesNo = true;
-                                try {
-                                    System.out.println("Do you want to go back to the main menu? (true/false)");
-                                    yesNo = scanner.nextBoolean();
-                                    if (yesNo == false) {
-                                        bucle = false;
-                                    }
-                                } catch (InputMismatchException e) {
-                                    System.out.println("Invalid answer, trying again...");
-                                    scanner.nextLine();
                                 }
                                 break;
                         }
+
+                        // Ask the user if they want to go back to the main menu
+                        yesNo = true;
+                        try {
+                            System.out.println("Do you want to go back to the main menu? (true/false)");
+                            yesNo = scanner.nextBoolean();
+                            if (!yesNo) {
+                                bucle = false;
+                            }
+                        } catch (InputMismatchException e) {
+                            System.out.println("Invalid answer, returning to the menu.");
+                            scanner.nextLine();
+                        }
                     }
                     break;
+
                 case 3:
-                        System.out.println("-----------------------------------------------------------");
-                        System.out.println("You have chosen option 3");
-                        System.out.println("-----------------------------------------------------------");
-                    //---------------------------IMC-----------------------------------------
-                        imc= weight/height*height;
-                        if (imc<=18.5){
-                            System.out.println("Your IMC is 'low weight'");
-                        }                  
-                        else if (imc<=24.9 && imc>18.5){
-                            System.out.println("Your IMC is 'average weight'");
-                        }
-                        else if (imc >= 25 && imc <= 29.9){
-                            System.out.println("Your IMC is 'overweight'");
-                        }
-                        else {
-                            System.out.println("Your IMC is 'obesity'");
-                        }
-                    //-------------------------------Expected maximum heart rate-------------------------
-                    System.out.println("---------------------------------------------------------------");    
-                    fcme=fcme-yearsOld;
-                    System.out.println("Your expected maximum heart rate is " + fcme + " beats per seconds.");
-                    //-----------------------------------Aigua recomanada----------------------------
-                    System.out.println("-------------------------------------------------------------------");
+                    // Option 3: Display all collected data and calculated information
+                    bmi = weight / (height * height);
+                    if (bmi <= 18.5) {
+                        System.out.println("Your BMI is classified as 'underweight'");
+                    } else if (bmi <= 24.9 && bmi > 18.5) {
+                        System.out.println("Your BMI is classified as 'normal weight'");
+                    } else if (bmi >= 25 && bmi <= 29.9) {
+                        System.out.println("Your BMI is classified as 'overweight'");
+                    } else {
+                        System.out.println("Your BMI is classified as 'obesity'");
+                    }
+
+                    System.out.println("Your name is: " + name);
+
+                    // Calculate expected maximum heart rate
+                    fcme = fcme - yearsOld;
+                    System.out.println("Your expected maximum heart rate is: " + fcme + " beats per minute");
+
+                    // Calculate recommended daily water intake
                     water = (weight * 35) / 1000;
-                    System.out.println("You must drink " + water + " litres of water a day.");
-                    //----------------------------------Year of birth----------------------------------------
-                    yearBirth= yearBirth-yearsOld;
-                    System.out.println("You were born on the year " + yearBirth);
-                    bucle = false;
+                    System.out.println("Recommended water intake: " + water + " liters per day");
+
+                    // Calculate year of birth
+                    yearBirth = 2025 - yearsOld;
+                    System.out.println("Your year of birth is: " + yearBirth);
+
+                    // Ask the user if they want to go back to the main menu
+                    yesNo = true;
+                    try {
+                        System.out.println("Do you want to go back to the main menu? (true/false)");
+                        yesNo = scanner.nextBoolean();
+                        if (!yesNo) {
+                            bucle = false;
+                        }
+                    } catch (InputMismatchException e) {
+                        System.out.println("Invalid answer, returning to the menu.");
+                        scanner.nextLine();
+                    }
                     break;
+
                 default:
+                    // Handle invalid menu selection
                     System.out.println("Invalid option, please choose again:");
                     break;
             }
         }
+
+        // Close the scanner to prevent resource leaks
         scanner.close();
     }
 }
