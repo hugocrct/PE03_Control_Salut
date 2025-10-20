@@ -35,7 +35,7 @@ public class PE03HugoCarrasco {
                 System.out.println("Choose an option:");
                 option = scanner.nextInt();
             } catch (InputMismatchException e) {
-                // Handle invalid input when selecting a menu option
+                // Alert of an invalid input when selecting a menu option
                 System.out.println("-----------------------------------------------------------");
                 System.out.println("Invalid option! Please write a number (0 or 3).");
                 System.out.println("-----------------------------------------------------------");
@@ -294,7 +294,7 @@ public class PE03HugoCarrasco {
                     break;
 
                 default:
-                    // Handle invalid menu selection
+                    // Alert of an invalid menu selection
                     System.out.println("Invalid option, please choose again:");
                     break;
             }
